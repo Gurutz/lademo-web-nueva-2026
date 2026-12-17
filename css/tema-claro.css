@@ -1,0 +1,368 @@
+/* =========================================================
+   TEMA CLARO (fijo)
+   Se aplica porque todas las páginas llevan la clase
+   "tema-claro" en <html>. Sobrescribe el diseño oscuro
+   original de styles.css / paginas.css.
+
+   Colores:
+   - Fondo principal:   #FFFFFF
+   - Fondo alterno:     #F6F4FB  (gris lila muy suave)
+   - Texto principal:   #111111
+   - Texto secundario:  rgba(0,0,0,0.72)
+   - Acento fuerte:     #5015FA  (violeta, para enlaces y estados)
+   - Lila marca:        #D4C5FF  (botones, iconos, footer)
+   - Lima marca:        #EBFFAA  (solo como subrayado/rotulador)
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+
+html.tema-claro {
+    --claro-bg: #FFFFFF;
+    --claro-bg-alt: #F6F4FB;
+    --claro-text: #111111;
+    --claro-text-2: rgba(0, 0, 0, 0.72);
+    --claro-text-3: rgba(0, 0, 0, 0.55);
+    --claro-line: rgba(0, 0, 0, 0.12);
+    --claro-accent: #5015FA;
+    --claro-lila: #D4C5FF;
+    --claro-lima: #EBFFAA;
+}
+
+/* ---------- Base ---------- */
+
+html.tema-claro body,
+html.tema-claro .bg-black {
+    background-color: var(--claro-bg) !important;
+    color: var(--claro-text);
+}
+
+html.tema-claro .bg-gris {
+    background-color: var(--claro-bg-alt);
+}
+
+html.tema-claro .text-white {
+    color: var(--claro-text) !important;
+}
+
+html.tema-claro .text-white-75 {
+    color: var(--claro-text-2) !important;
+}
+
+html.tema-claro hr.divider,
+html.tema-claro hr.divider-light {
+    background-color: var(--claro-text);
+    opacity: 0.2;
+}
+
+/* ---------- Títulos con acento ----------
+   El lima sobre blanco no se lee: se usa como rotulador
+   detrás del texto (igual que en las secciones claras). */
+
+html.tema-claro .acento {
+    color: var(--claro-text);
+    background: linear-gradient(transparent 55%, var(--claro-lima) 55%, var(--claro-lima) 92%, transparent 92%);
+    padding: 0 0.15em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+html.tema-claro .titulo-acento::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='14' viewBox='0 0 36 14'%3E%3Cpath d='M0 7 Q9 0 18 7 T36 7' fill='none' stroke='%23000000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Flecha de la portada (PNG blanco → negro) */
+html.tema-claro .flecha img {
+    filter: invert(1);
+}
+
+/* ---------- Menú ---------- */
+
+html.tema-claro #mainNav,
+html.tema-claro #mainNav.navbar-shrink {
+    background-color: var(--claro-bg);
+}
+
+html.tema-claro #mainNav.navbar-shrink {
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.08);
+}
+
+/* Logo blanco → negro */
+html.tema-claro #mainNav .navbar-brand img {
+    filter: invert(1);
+}
+
+html.tema-claro #mainNav .navbar-nav .nav-item .nav-link,
+html.tema-claro #mainNav.navbar-shrink .navbar-nav .nav-item .nav-link {
+    color: var(--claro-text) !important;
+}
+
+html.tema-claro #mainNav .navbar-nav .nav-item .nav-link:hover,
+html.tema-claro #mainNav .navbar-nav .nav-item .nav-link.active {
+    color: var(--claro-accent) !important;
+}
+
+html.tema-claro .bar {
+    background-color: var(--claro-text);
+}
+
+html.tema-claro .btn-outline-white {
+    color: var(--claro-text);
+    border-color: var(--claro-text);
+}
+
+html.tema-claro .btn-outline-white:hover {
+    color: var(--claro-text);
+    background-color: var(--claro-lila);
+    border-color: var(--claro-lila);
+}
+
+/* Submenú "La escuela" */
+@media (min-width: 992px) {
+    html.tema-claro .nav-submenu {
+        background-color: var(--claro-bg);
+        border-color: var(--claro-line);
+        box-shadow: 0 1rem 2rem rgba(80, 60, 160, 0.12);
+    }
+
+    html.tema-claro #mainNav .navbar-nav .nav-item .nav-sublink {
+        color: var(--claro-text-2) !important;
+    }
+
+    html.tema-claro #mainNav .navbar-nav .nav-item .nav-sublink:hover {
+        background-color: var(--claro-bg-alt);
+        color: var(--claro-accent) !important;
+    }
+}
+
+@media (max-width: 991px) {
+    html.tema-claro #mainNav .navbar-nav .nav-item .nav-sublink {
+        color: var(--claro-text-2) !important;
+    }
+}
+
+/* ---------- Portada ---------- */
+
+html.tema-claro .quienes-text p,
+html.tema-claro .baile-text p,
+html.tema-claro .eventos-intro,
+html.tema-claro .salas-hero-lead {
+    color: var(--claro-text-2);
+}
+
+html.tema-claro .quienes-text .quienes-lead {
+    color: var(--claro-text);
+}
+
+/* Tarjetas: horarios/tarifas/niveles, eventos y usos de sala */
+html.tema-claro .info-card,
+html.tema-claro .evento-card,
+html.tema-claro .uso-card {
+    background-color: var(--claro-bg);
+    border-color: var(--claro-line);
+    color: var(--claro-text);
+    box-shadow: 0 0.75rem 2rem rgba(80, 60, 160, 0.07);
+}
+
+html.tema-claro .bg-gris .info-card,
+html.tema-claro .bg-gris .evento-card,
+html.tema-claro .bg-gris .uso-card {
+    border-color: transparent;
+}
+
+html.tema-claro .info-card:hover {
+    color: var(--claro-text);
+    background-color: var(--claro-bg);
+}
+
+html.tema-claro .info-card:hover,
+html.tema-claro .evento-card:hover,
+html.tema-claro .uso-card:hover {
+    border-color: var(--claro-lila);
+    box-shadow: 0 1rem 2.5rem rgba(80, 60, 160, 0.14);
+}
+
+html.tema-claro .info-card h2,
+html.tema-claro .evento-body h2,
+html.tema-claro .uso-card h2 {
+    color: var(--claro-text);
+}
+
+html.tema-claro .info-card p,
+html.tema-claro .uso-card p {
+    color: var(--claro-text-2);
+}
+
+html.tema-claro .info-card-link {
+    color: var(--claro-accent);
+}
+
+/* Botones redondeados (eventos y alquiler de salas) */
+html.tema-claro .evento-btn,
+html.tema-claro .btn-pill {
+    color: var(--claro-text);
+    border-color: rgba(0, 0, 0, 0.35);
+}
+
+html.tema-claro .evento-btn:hover,
+html.tema-claro .btn-pill:hover {
+    color: #fff;
+    background-color: var(--claro-text);
+    border-color: var(--claro-text);
+}
+
+html.tema-claro .evento-btn-primary,
+html.tema-claro .btn-pill-primary {
+    color: var(--claro-text);
+    background-color: var(--claro-lila);
+    border-color: var(--claro-lila);
+}
+
+/* ---------- Contacto ---------- */
+
+html.tema-claro .contacto-section {
+    --contacto-line: var(--claro-line);
+}
+
+html.tema-claro .contacto-intro,
+html.tema-claro .contacto-datos a {
+    color: var(--claro-text);
+}
+
+html.tema-claro .contacto-datos a:hover {
+    color: var(--claro-accent);
+}
+
+html.tema-claro .contacto-datos span {
+    color: var(--claro-text-3);
+}
+
+html.tema-claro .contacto-form,
+html.tema-claro .contacto-home .contacto-form {
+    background-color: var(--claro-bg);
+    border-color: var(--claro-line);
+    box-shadow: 0 0.75rem 2rem rgba(80, 60, 160, 0.07);
+}
+
+html.tema-claro .bg-gris .contacto-form {
+    border-color: transparent;
+}
+
+html.tema-claro .contacto-field > label,
+html.tema-claro .contacto-field > legend {
+    color: var(--claro-text-3);
+}
+
+html.tema-claro .contacto-form .form-control,
+html.tema-claro .contacto-home .contacto-form .form-control {
+    background-color: var(--claro-bg);
+    color: var(--claro-text);
+    border-color: rgba(0, 0, 0, 0.18);
+}
+
+html.tema-claro .contacto-form .form-control::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+html.tema-claro .contacto-form .form-control:hover {
+    background-color: var(--claro-bg);
+    border-color: rgba(0, 0, 0, 0.35);
+}
+
+html.tema-claro .contacto-form .form-control:focus {
+    background-color: var(--claro-bg);
+    color: var(--claro-text);
+    border-color: var(--claro-accent);
+    box-shadow: 0 0 0 0.25rem rgba(80, 21, 250, 0.12);
+}
+
+html.tema-claro .contacto-chip span {
+    color: var(--claro-text);
+    border-color: rgba(0, 0, 0, 0.25);
+}
+
+html.tema-claro .contacto-chip span:hover {
+    border-color: var(--claro-text);
+}
+
+html.tema-claro .contacto-chip input:checked + span {
+    border-color: var(--claro-lila);
+}
+
+html.tema-claro .contacto-chip input:focus-visible + span {
+    outline-color: var(--claro-accent);
+}
+
+html.tema-claro .contacto-check {
+    color: var(--claro-text-2);
+}
+
+html.tema-claro .contacto-check a {
+    color: var(--claro-text);
+}
+
+html.tema-claro .contacto-submit:hover {
+    color: #fff;
+    background-color: var(--claro-text);
+}
+
+html.tema-claro .contacto-status.is-error {
+    border-color: #C62828;
+    color: #C62828;
+}
+
+/* ---------- Alquiler de salas ---------- */
+
+html.tema-claro .salas-datos-list li {
+    border-left-color: var(--claro-accent);
+}
+
+html.tema-claro .salas-datos-list strong,
+html.tema-claro .ubicacion-metro {
+    color: var(--claro-text);
+}
+
+html.tema-claro .salas-datos-list span {
+    color: var(--claro-text-2);
+}
+
+/* ---------- Horarios y tarifas ---------- */
+
+@media (max-width: 768px) {
+    html.tema-claro .tarifas-responsive h2 {
+        color: var(--claro-text);
+    }
+}
+
+/* ---------- Portada con hero de foto ----------
+   En escritorio, mientras no se ha hecho scroll, el menú queda
+   transparente y en blanco sobre la foto (como en el tema oscuro). */
+
+@media (min-width: 992px) {
+    html.tema-claro .con-hero #mainNav:not(.navbar-shrink) {
+        background-color: transparent;
+    }
+
+    html.tema-claro .con-hero #mainNav:not(.navbar-shrink) .navbar-brand img {
+        filter: none;
+    }
+
+    html.tema-claro .con-hero #mainNav:not(.navbar-shrink) .navbar-nav > .nav-item > .nav-link {
+        color: #fff !important;
+    }
+
+    html.tema-claro .con-hero #mainNav:not(.navbar-shrink) .navbar-nav > .nav-item > .nav-link:hover,
+    html.tema-claro .con-hero #mainNav:not(.navbar-shrink) .navbar-nav > .nav-item > .nav-link.active {
+        color: var(--claro-lila) !important;
+    }
+
+    html.tema-claro .con-hero #mainNav:not(.navbar-shrink) .btn-outline-white {
+        color: #fff;
+        border-color: #fff;
+    }
+
+    html.tema-claro .con-hero #mainNav:not(.navbar-shrink) .btn-outline-white:hover {
+        color: #000;
+        background-color: var(--claro-lila);
+        border-color: var(--claro-lila);
+    }
+}

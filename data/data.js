@@ -50,36 +50,38 @@ const datosEventos = [
 ]
 
 
-//generar HTML
+//generar HTML: una fila por evento (imagen, fecha, título y flecha al formulario)
 const generarHtml =()=>{
     const containerEventos = document.getElementById("events");
     /* const datosEventos = require("./eventos.json");*/
     datosEventos.forEach((evento)=>{
-        const article = document.createElement("article")
-        article.classList.add("evento-card");
-        const link = evento.link ? `
-            <a target="_blank" class="evento-btn evento-btn-primary" href="${evento.link}">Apúntate</a>
-            ` : "";
+        const item = document.createElement("li");
+        item.classList.add("evento-row");
 
+        // Enlace secundario opcional (p. ej. el PDF con el horario)
         const linkExtra = evento.linkExtra ? `
-            <a target="_blank" class="evento-btn" href="${evento.linkExtra}">Horario</a>
+            <a target="_blank" rel="noopener" class="evento-extra" href="${evento.linkExtra}">Ver horario</a>
             ` : "";
 
-        const botones = link || linkExtra ? `<div class="evento-actions">${link}${linkExtra}</div>` : "";
+        // La flecha lleva al formulario de inscripción; si no hay, no se muestra
+        const flecha = evento.link ? `
+            <a target="_blank" rel="noopener" class="evento-flecha" href="${evento.link}" aria-label="Apúntate: ${evento.titulo}">
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+            ` : `<span class="evento-flecha evento-flecha-vacia" aria-hidden="true"></span>`;
 
-        const eventoHtml = `
-            <div class="evento-img">
+        item.innerHTML = `
+            <div class="evento-thumb">
                 <img src="${evento.img}" alt="${evento.titulo}" loading="lazy">
             </div>
-            <div class="evento-body">
-                <p class="evento-fecha"><i class="bi bi-calendar-event" aria-hidden="true"></i> ${evento.fecha}</p>
-                <h2>${evento.titulo}</h2>
-                ${botones}
+            <p class="evento-fecha">${evento.fecha}</p>
+            <div class="evento-info">
+                <h2 class="evento-titulo">${evento.titulo}</h2>
+                ${linkExtra}
             </div>
+            ${flecha}
         `;
-        article.innerHTML=eventoHtml;
-        containerEventos.appendChild(article);
-
+        containerEventos.appendChild(item);
     });
 
 }

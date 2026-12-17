@@ -104,3 +104,21 @@
         font-size: 22px;
     }
 }
+
+/* Portátiles pequeños: que los ítems del menú no se partan en dos líneas */
+@media (min-width: 992px) {
+    #mainNav .navbar-nav .nav-item .nav-link {
+        white-space: nowrap;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    #mainNav .navbar-nav .nav-item .nav-link {
+        padding: 0 0.55rem;
+        font-size: 0.92rem;
+    }
+
+    #mainNav .form-inline .btn {
+        font-size: 0.92rem;
+    }
+}

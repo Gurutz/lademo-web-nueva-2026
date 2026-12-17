@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="tema-claro">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
@@ -107,6 +107,7 @@
 
 
 
+        <link href="css/tema-claro.css" rel="stylesheet"/>
     </head>
     <body id="page-top" class="bg-black">
 
@@ -142,13 +143,9 @@
                 </button>
             <div class="collapse navbar-collapse" id="navbarResponsive">
                     <ul class="navbar-nav ms-auto my-2 my-lg-0">
-                        <li class="nav-item nav-dropdown">
-                            <a class="nav-link text-white" href="index.html">La escuela <i class="bi bi-chevron-down nav-chevron" aria-hidden="true"></i></a>
-                            <ul class="nav-submenu">
-                                <li><a class="nav-link nav-sublink" href="index.html#us">Equipo</a></li>
-                                <li><a class="nav-link nav-sublink" href="index.html#lo-que-nos-mueve">Lo que nos mueve</a></li>
-                                <li><a class="nav-link nav-sublink" href="codigo-de-conducta.html">Código de conducta</a></li>
-                            </ul>
+                        <li class="nav-item"><a class="nav-link text-white" href="index.html">Inicio</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="la-escuela.html">La escuela</a>
                         </li>
                         <li class="nav-item"><a class="nav-link text-white" href="horarios-y-tarifas.html">Horarios y tarifas</a></li>
                         <li class="nav-item"><a class="nav-link text-white" href="eventos.html">Eventos</a></li>
@@ -248,33 +245,6 @@
             </div>
         </section>
 
-        <!-- galería -->
-        <section class="container-fluid bg-black escuela-section w-100" id="galeria">
-            <div class="gx-4 gx-lg-5 px-4 px-lg-5">
-                <h1 class="text-white text-uppercase escuela-title titulo-acento">El <span class="acento">espacio</span></h1>
-                <div class="salas-galeria">
-                    <a class="galeria-item galeria-item-1" href="assets/img/alquiler-salas/web/foto-sala-1.jpg">
-                        <img src="assets/img/alquiler-salas/web/foto-sala-1.jpg" alt="Sala diáfana con espejos y suelo de tarima" loading="lazy">
-                    </a>
-                    <a class="galeria-item galeria-item-2" href="assets/img/alquiler-salas/web/alquiler-salas-gente-1.jpg">
-                        <img src="assets/img/alquiler-salas/web/alquiler-salas-gente-1.jpg" alt="Clase de baile en una de las salas" loading="lazy">
-                    </a>
-                    <a class="galeria-item galeria-item-3" href="assets/img/alquiler-salas/web/foto-sala-2.jpg">
-                        <img src="assets/img/alquiler-salas/web/foto-sala-2.jpg" alt="Sala de baile de La Demo Swing Lab" loading="lazy">
-                    </a>
-                    <a class="galeria-item galeria-item-4" href="assets/img/alquiler-salas/web/foto-sala-3.jpg">
-                        <img src="assets/img/alquiler-salas/web/foto-sala-3.jpg" alt="Sala con espejo y equipo de sonido" loading="lazy">
-                    </a>
-                    <a class="galeria-item galeria-item-5" href="assets/img/alquiler-salas/web/alquiler-salas-gente-2.jpg">
-                        <img src="assets/img/alquiler-salas/web/alquiler-salas-gente-2.jpg" alt="Grupo bailando en la sala" loading="lazy">
-                    </a>
-                    <a class="galeria-item galeria-item-6" href="assets/img/alquiler-salas/web/foto-pasillo.jpg">
-                        <img src="assets/img/alquiler-salas/web/foto-pasillo.jpg" alt="Pasillo de acceso a las salas" loading="lazy">
-                    </a>
-                </div>
-            </div>
-        </section>
-
         <!-- ubicación -->
         <section class="container-fluid bg-gris escuela-section w-100" id="ubicacion">
             <div class="gx-4 gx-lg-5 px-4 px-lg-5">
@@ -305,7 +275,7 @@
         <section class="container-fluid bg-black w-100 contacto-section contacto-home" id="reserva">
             <div class="gx-4 gx-lg-5 px-4 px-lg-5">
                 <h1 class="text-white text-uppercase escuela-title titulo-acento">Reserva tu <span class="acento">sala</span></h1>
-                <div class="contacto-layout">
+                <div class="contacto-solo">
                     <aside class="contacto-aside">
                         <p class="contacto-intro">Cuéntanos qué actividad quieres hacer y te respondemos con disponibilidad y tarifas.</p>
                         <ul class="contacto-datos">
@@ -319,58 +289,6 @@
                             </li>
                         </ul>
                     </aside>
-
-                    <!--
-                        DESTINO DEL FORMULARIO
-                        Igual que en contacto.html: los mensajes se envían a la dirección del "action" (FormSubmit).
-                    -->
-                    <form id="contactoForm" class="contacto-form" action="https://formsubmit.co/hola@lademoswinglab.es" method="POST">
-                        <input type="hidden" name="_subject" value="Contacto Web">
-                        <input type="hidden" name="_template" value="table">
-                        <input type="hidden" name="_captcha" value="false">
-                        <input type="hidden" name="_next" value="https://lademoswinglab.es/alquiler-salas.html?enviado=1#reserva">
-                        <input type="text" name="_honey" class="contacto-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-                        <input type="hidden" name="motivo" value="Alquiler de salas">
-
-                        <fieldset class="contacto-field">
-                            <legend>¿Qué actividad quieres hacer?</legend>
-                            <div class="contacto-chips">
-                                <label class="contacto-chip"><input type="radio" name="actividad" value="Clases" checked><span>Clases</span></label>
-                                <label class="contacto-chip"><input type="radio" name="actividad" value="Ensayos"><span>Ensayos</span></label>
-                                <label class="contacto-chip"><input type="radio" name="actividad" value="Producción"><span>Producción</span></label>
-                                <label class="contacto-chip"><input type="radio" name="actividad" value="Evento de baile"><span>Evento de baile</span></label>
-                                <label class="contacto-chip"><input type="radio" name="actividad" value="Otra"><span>Otra</span></label>
-                            </div>
-                        </fieldset>
-
-                        <div class="contacto-field">
-                            <label for="nombre">Nombre *</label>
-                            <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Tu nombre" required autocomplete="name">
-                        </div>
-                        <div class="contacto-grid">
-                            <div class="contacto-field">
-                                <label for="email">Email *</label>
-                                <input type="email" class="form-control" id="email" name="email" placeholder="tu@email.com" required autocomplete="email">
-                            </div>
-                            <div class="contacto-field">
-                                <label for="telefono">Teléfono</label>
-                                <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="Opcional" autocomplete="tel">
-                            </div>
-                        </div>
-                        <div class="contacto-field">
-                            <label for="mensaje">Mensaje *</label>
-                            <textarea class="form-control" id="mensaje" name="mensaje" rows="5" placeholder="Cuéntanos tu proyecto: días, horario, número de personas…" required></textarea>
-                        </div>
-
-                        <div class="contacto-footer">
-                            <label class="contacto-check" for="privacidad">
-                                <input type="checkbox" id="privacidad" name="privacidad" value="Aceptada" required>
-                                <span>He leído y acepto la <a href="politica-de-privacidad.html" target="_blank">política de privacidad</a> *</span>
-                            </label>
-                            <button type="submit" class="contacto-submit">Enviar <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
-                        </div>
-                        <div id="contactoStatus" class="contacto-status" role="status" aria-live="polite"></div>
-                    </form>
                 </div>
             </div>
         </section>
@@ -379,7 +297,7 @@
         <footer class="site-footer" id="footer">
             <div class="site-footer-inner px-4 px-lg-5">
                 <div class="footer-top">
-                    <a class="footer-brand" href="index.html"><img src="assets/logo/logo_black.png" height="44" alt="logo de la demo swing lab"></a>
+                    <a class="footer-brand" href="index.html"><img src="assets/logo/logo_black.png" height="32" alt="logo de la demo swing lab"></a>
                     <div class="footer-social">
                         <a href="https://www.facebook.com/lademoswinglab" target="_blank" rel="noopener" aria-label="La Demo Swing Lab en Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
                         <a href="https://www.instagram.com/lademoswinglab/" target="_blank" rel="noopener" aria-label="La Demo Swing Lab en Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
@@ -405,6 +323,7 @@
                 <div class="footer-bottom">
                     <span>© 2026 La Demo Swing Lab</span>
                     <nav class="footer-legal" aria-label="Información legal">
+                        <a href="codigo-de-conducta.html">Código de conducta</a>
                         <a href="normativa.html">Normativa</a>
                         <a href="aviso-legal.html">Aviso legal</a>
                         <a href="politica-de-privacidad.html">Política de privacidad</a>
@@ -421,12 +340,6 @@
         <!-- Core theme JS-->
         <script src="js/scripts.js"></script>
         <script src="js/banner_cookies.js"></script>
-        <script src="js/contacto.js"></script>
-        <script>
-            if (typeof SimpleLightbox !== 'undefined') {
-                new SimpleLightbox({ elements: '.salas-galeria a' });
-            }
-        </script>
 
         <!-- fontawesome icon-->
         <script src="https://kit.fontawesome.com/da603d3063.js"></script>

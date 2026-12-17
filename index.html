@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="tema-claro">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
@@ -107,8 +107,10 @@
 
 
 
+        <script src="./data/data.js" defer></script>
+        <link href="css/tema-claro.css" rel="stylesheet"/>
     </head>
-    <body id="page-top" class="bg-black">
+    <body id="page-top" class="bg-black con-hero">
 
         <!-- Cookie Banner -->
         <div id="cb-cookie-banner" class="alert alert-dark text-center mb-0" role="alert">
@@ -142,13 +144,8 @@
                 </button>
             <div class="collapse navbar-collapse" id="navbarResponsive">
                     <ul class="navbar-nav ms-auto my-2 my-lg-0">
-                        <li class="nav-item nav-dropdown">
-                            <a class="nav-link text-white active" aria-current="page" href="index.html">La escuela <i class="bi bi-chevron-down nav-chevron" aria-hidden="true"></i></a>
-                            <ul class="nav-submenu">
-                                <li><a class="nav-link nav-sublink" href="index.html#us">Equipo</a></li>
-                                <li><a class="nav-link nav-sublink" href="index.html#lo-que-nos-mueve">Lo que nos mueve</a></li>
-                                <li><a class="nav-link nav-sublink" href="codigo-de-conducta.html">Código de conducta</a></li>
-                            </ul>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="la-escuela.html">La escuela</a>
                         </li>
                         <li class="nav-item"><a class="nav-link text-white" href="horarios-y-tarifas.html">Horarios y tarifas</a></li>
                         <li class="nav-item"><a class="nav-link text-white" href="eventos.html">Eventos</a></li>
@@ -163,21 +160,16 @@
         </nav>
 
         <!-- header-->
-        <header class="container-fluid bg-black my-5 w-100">
-            <div class="gx-4 gx-lg-5 px-4 px-lg-5">
-                    <div class="row d-flex justify-content-start">
-                        <h1 class="aprende col-7 text-white text-uppercase">Aprende a bailar <span class="acento">lindy hop</span> y <span class="acento">solo jazz</span> en Madrid </h1>
-                    </div>
-                    <div class="flecha d-flex justify-content-start">
-                        <a href="#quienes-somos">
-                            <img src="assets/img/arrow.png">
-                        </a>
-                    </div>
-                    <div class="row d-flex justify-content-center">
-                            <video playsinline="playsinline" autoplay="autoplay" muted="muted" loop="loop">
-                                <source src="assets/img/la-demo-swing-lab-header.mp4" type="video/mp4" alt="la demo swing lab madrid">
-                            </video>
-                    </div>
+        <!-- Para cambiar la foto de fondo: modificar la url del style de abajo -->
+        <header class="hero" style="background-image: url('assets/img/alquiler-salas/web/alquiler-salas-gente-1.jpg');">
+            <div class="hero-inner px-4 px-lg-5">
+                <h1 class="hero-title">Baila lindy hop y solo jazz en Madrid</h1>
+                <div class="hero-video">
+                    <video playsinline autoplay muted loop preload="metadata" poster="assets/video/la-demo-swing-lab-header-poster.jpg" aria-label="Vídeo de La Demo Swing Lab">
+                        <source src="assets/video/la-demo-swing-lab-header-ligero.webm" type="video/webm">
+                        <source src="assets/video/la-demo-swing-lab-header-ligero.mp4" type="video/mp4">
+                    </video>
+                </div>
             </div>
         </header>
 
@@ -192,35 +184,6 @@
                         <p>Nacimos con la idea de crear un espacio cercano, en el que cualquier persona pueda dar sus primeros pasos o seguir creciendo como bailarina o bailarín, sin importar su edad o experiencia.</p>
                         <p>Además de las clases semanales, organizamos prácticas, talleres y eventos para que la comunidad swing siga creciendo dentro y fuera de la pista.</p>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Lo que nos mueve -->
-        <section class="container-fluid seccion-clara escuela-section w-100" id="lo-que-nos-mueve">
-            <div class="gx-4 gx-lg-5 px-4 px-lg-5">
-                <h1 class="text-uppercase escuela-title titulo-acento">Lo que nos <span class="acento">mueve</span></h1>
-                <div class="valores-grid">
-                    <article class="valor">
-                        <span class="valor-num">01</span>
-                        <h2>Las raíces</h2>
-                        <p>Reconocemos de dónde viene: comunidad afroamericana en los años 30 y su contexto histórico y cultural.</p>
-                    </article>
-                    <article class="valor">
-                        <span class="valor-num">02</span>
-                        <h2>Calidad y cercanía</h2>
-                        <p>Enseñamos el baile como un nuevo lenguaje, con claridad y sencillez, creando un ambiente acogedor y de aprendizaje constante durante las clases.</p>
-                    </article>
-                    <article class="valor">
-                        <span class="valor-num">03</span>
-                        <h2>Sin roles de género</h2>
-                        <p>Promovemos que cada persona sea libre de elegir su rol en el baile: leader, follower o ambas; independientemente de su género u orientación sexual.</p>
-                    </article>
-                    <article class="valor">
-                        <span class="valor-num">04</span>
-                        <h2>Espacio seguro</h2>
-                        <p>Buscamos ser un lugar antirracista, feminista, LGTBQIA+ friendly, antigordófobo, anticapacitista, y comprometido frente a cualquier tipo de discriminación.</p>
-                    </article>
                 </div>
             </div>
         </section>
@@ -256,54 +219,8 @@
             </div>
         </section>
 
-        <!--equipo-->
-        <section class="container-fluid seccion-clara escuela-equipo w-100" id="us">
-            <div class="gx-4 gx-lg-5 px-4 px-lg-5">
-                <h1 class="text-uppercase escuela-title titulo-acento"><span class="acento">Equipo</span></h1>
-
-                <div class="equipo-grid">
-                    <article class="profe">
-                        <img src="assets/img/Aiala-small.jpeg" alt="Aiala Larreina la demo swing Madrid">
-                        <h3>Aiala Larreina</h3>
-                    </article>
-                    <article class="profe">
-                        <img src="assets/img/Gurutz-small.jpeg" alt="Gurutz Larrea la demo swing Madrid">
-                        <h3>Gurutz Larrea</h3>
-                    </article>
-                    <article class="profe">
-                        <img src="assets/img/Julie-small.jpeg" alt="Julie Correa la demo swing Madrid">
-                        <h3>Julie Correa</h3>
-                    </article>
-                    <article class="profe">
-                        <img src="assets/img/Ross-small.jpeg" alt="Rossana Tamiello la demo swing Madrid">
-                        <h3>Rossana Tamiello</h3>
-                    </article>
-                    <!-- TODO: perfil pendiente, sustituir el div por <img src="assets/img/..." alt="..."> y poner el nombre -->
-                    <article class="profe profe-pendiente">
-                        <div class="profe-placeholder" aria-hidden="true"><i class="bi bi-person"></i></div>
-                        <h3>Nombre Apellido</h3>
-                    </article>
-                    <!-- TODO: perfil pendiente, sustituir el div por <img src="assets/img/..." alt="..."> y poner el nombre -->
-                    <article class="profe profe-pendiente">
-                        <div class="profe-placeholder" aria-hidden="true"><i class="bi bi-person"></i></div>
-                        <h3>Nombre Apellido</h3>
-                    </article>
-                    <!-- TODO: perfil pendiente, sustituir el div por <img src="assets/img/..." alt="..."> y poner el nombre -->
-                    <article class="profe profe-pendiente">
-                        <div class="profe-placeholder" aria-hidden="true"><i class="bi bi-person"></i></div>
-                        <h3>Nombre Apellido</h3>
-                    </article>
-                    <!-- TODO: perfil pendiente, sustituir el div por <img src="assets/img/..." alt="..."> y poner el nombre -->
-                    <article class="profe profe-pendiente">
-                        <div class="profe-placeholder" aria-hidden="true"><i class="bi bi-person"></i></div>
-                        <h3>Nombre Apellido</h3>
-                    </article>
-                </div>
-            </div>
-        </section>
-
         <!-- horarios, tarifas y niveles -->
-        <section class="container-fluid bg-black escuela-section w-100" id="about">
+        <section class="container-fluid bg-gris escuela-section w-100" id="about">
             <div class="gx-4 gx-lg-5 px-4 px-lg-5">
                 <h1 class="text-white text-uppercase escuela-title titulo-acento">Horarios y <span class="acento">tarifas</span></h1>
                 <div class="info-cards">
@@ -329,8 +246,72 @@
             </div>
         </section>
 
+        <!-- Alquiler de salas (resumen; la información completa está en alquiler-salas.html) -->
+        <section class="container-fluid bg-black escuela-section w-100" id="alquiler">
+            <div class="gx-4 gx-lg-5 px-4 px-lg-5">
+                <div class="home-salas">
+                    <div class="home-salas-text">
+                        <h1 class="text-white text-uppercase escuela-title titulo-acento">Alquiler de <span class="acento">salas</span></h1>
+                        <p class="salas-hero-lead">Para clases, ensayos, producciones y eventos de baile en pleno centro de Madrid.</p>
+                        <ul class="home-salas-datos">
+                            <li><strong>3</strong><span>salas</span></li>
+                            <li><strong>180 m²</strong><span>con las 3 unidas</span></li>
+                            <li><strong>Centro</strong><span>Tirso de Molina</span></li>
+                        </ul>
+                        <div class="salas-hero-actions">
+                            <a class="btn-pill btn-pill-primary" href="alquiler-salas.html">Ver las salas <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                            <a class="btn-pill" href="https://wa.me/+34660942608" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+                        </div>
+                    </div>
+                    <a class="home-salas-img" href="alquiler-salas.html" aria-label="Ver el alquiler de salas">
+                        <img src="assets/img/alquiler-salas/web/foto-sala-1.jpg" alt="Sala diáfana con espejos y suelo de tarima en La Demo Swing Lab" loading="lazy">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Eventos (la lista se genera desde data/data.js, igual que en eventos.html) -->
+        <section class="container-fluid bg-gris escuela-section w-100" id="eventos">
+            <div class="gx-4 gx-lg-5 px-4 px-lg-5">
+                <div class="home-eventos-head">
+                    <h1 class="text-white text-uppercase escuela-title titulo-acento">Talleres y <span class="acento">eventos</span></h1>
+                    <a class="btn-pill" href="eventos.html">Ver todos <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <ul id="events" class="eventos-lista"></ul>
+            </div>
+        </section>
+
+        <!-- Lo que nos mueve -->
+        <section class="container-fluid seccion-clara escuela-section w-100" id="lo-que-nos-mueve">
+            <div class="gx-4 gx-lg-5 px-4 px-lg-5">
+                <h1 class="text-uppercase escuela-title titulo-acento">Lo que nos <span class="acento">mueve</span></h1>
+                <div class="valores-grid">
+                    <article class="valor">
+                        <span class="valor-num">01</span>
+                        <h2>Las raíces</h2>
+                        <p>Reconocemos de dónde viene: comunidad afroamericana en los años 30 y su contexto histórico y cultural.</p>
+                    </article>
+                    <article class="valor">
+                        <span class="valor-num">02</span>
+                        <h2>Calidad y cercanía</h2>
+                        <p>Enseñamos el baile como un nuevo lenguaje, con claridad y sencillez, creando un ambiente acogedor y de aprendizaje constante durante las clases.</p>
+                    </article>
+                    <article class="valor">
+                        <span class="valor-num">03</span>
+                        <h2>Sin roles de género</h2>
+                        <p>Promovemos que cada persona sea libre de elegir su rol en el baile: leader, follower o ambas; independientemente de su género u orientación sexual.</p>
+                    </article>
+                    <article class="valor">
+                        <span class="valor-num">04</span>
+                        <h2>Espacio seguro</h2>
+                        <p>Buscamos ser un lugar antirracista, feminista, LGTBQIA+ friendly, antigordófobo, anticapacitista, y comprometido frente a cualquier tipo de discriminación.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <!-- contacto -->
-        <section class="container-fluid bg-gris w-100 contacto-section contacto-home" id="contacto">
+        <section class="container-fluid bg-black w-100 contacto-section contacto-home" id="contacto">
             <div class="gx-4 gx-lg-5 px-4 px-lg-5">
                 <h1 class="text-white text-uppercase escuela-title titulo-acento"><span class="acento">Contacto</span></h1>
                 <div class="contacto-layout">
@@ -412,7 +393,7 @@
         <footer class="site-footer" id="footer">
             <div class="site-footer-inner px-4 px-lg-5">
                 <div class="footer-top">
-                    <a class="footer-brand" href="index.html"><img src="assets/logo/logo_black.png" height="44" alt="logo de la demo swing lab"></a>
+                    <a class="footer-brand" href="index.html"><img src="assets/logo/logo_black.png" height="32" alt="logo de la demo swing lab"></a>
                     <div class="footer-social">
                         <a href="https://www.facebook.com/lademoswinglab" target="_blank" rel="noopener" aria-label="La Demo Swing Lab en Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
                         <a href="https://www.instagram.com/lademoswinglab/" target="_blank" rel="noopener" aria-label="La Demo Swing Lab en Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
@@ -438,6 +419,7 @@
                 <div class="footer-bottom">
                     <span>© 2026 La Demo Swing Lab</span>
                     <nav class="footer-legal" aria-label="Información legal">
+                        <a href="codigo-de-conducta.html">Código de conducta</a>
                         <a href="normativa.html">Normativa</a>
                         <a href="aviso-legal.html">Aviso legal</a>
                         <a href="politica-de-privacidad.html">Política de privacidad</a>

@@ -220,6 +220,11 @@
     outline-offset: 2px;
 }
 
+/* Bloque de contacto sin formulario (alquiler de salas) */
+.contacto-solo {
+    max-width: 36rem;
+}
+
 /* Privacidad + botón */
 .contacto-footer {
     display: flex;
@@ -358,6 +363,138 @@
     padding-bottom: 6rem;
 }
 
+/* Lista de eventos: imagen · fecha · título · flecha al formulario */
+.eventos-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.evento-row {
+    display: grid;
+    grid-template-columns: 6.25rem minmax(9rem, 0.9fr) minmax(0, 2fr) auto;
+    align-items: center;
+    column-gap: 2rem;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s ease;
+}
+
+/* Al pasar el ratón, toda la fila se tiñe de lila claro */
+.evento-row:hover,
+.evento-row:focus-within {
+    background-color: #EEE9FF;
+}
+
+.evento-thumb {
+    width: 6.25rem;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: #F6F4FB;
+}
+
+.evento-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.evento-row .evento-fecha,
+.evento-titulo {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #111;
+    margin: 0;
+}
+
+/* Quitar el estilo de "pastilla" que tenía la fecha en las cards antiguas */
+.evento-row .evento-fecha {
+    display: block;
+    align-self: center;
+    background: none;
+    border-radius: 0;
+    padding: 0;
+}
+
+.evento-extra {
+    display: inline-block;
+    margin-top: 0.3rem;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.85rem;
+    color: #5015FA;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.evento-extra:hover {
+    color: #111;
+}
+
+.evento-flecha {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background-color: #ADA2FF;
+    color: #111;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+a.evento-flecha:hover,
+a.evento-flecha:focus-visible {
+    background-color: #111;
+    color: #fff;
+    transform: translateX(3px);
+}
+
+.evento-flecha-vacia {
+    visibility: hidden;
+}
+
+@media (max-width: 767px) {
+    .evento-row {
+        grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+        grid-template-areas:
+            "thumb fecha  flecha"
+            "thumb info   flecha";
+        column-gap: 1rem;
+        row-gap: 0.15rem;
+    }
+
+    .evento-thumb {
+        grid-area: thumb;
+        width: 4.5rem;
+    }
+
+    .evento-row .evento-fecha {
+        grid-area: fecha;
+        align-self: end;
+        font-size: 0.85rem;
+        color: rgba(0, 0, 0, 0.6);
+    }
+
+    .evento-info {
+        grid-area: info;
+        align-self: start;
+    }
+
+    .evento-titulo {
+        font-size: 1.05rem;
+    }
+
+    .evento-flecha {
+        grid-area: flecha;
+    }
+}
+
 .eventos-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -457,6 +594,101 @@
 }
 
 /* ---------- Portada (La escuela) ---------- */
+
+/* Hero: foto a pantalla completa en B/N, título abajo a la izquierda
+   y el vídeo en miniatura abajo a la derecha. La foto se define con
+   background-image del propio <header> de index.html. */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    background-color: #000;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Blanco y negro + degradado para que el texto se lea siempre */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: inherit;
+    filter: grayscale(1) contrast(1.05);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.25) 40%, rgba(0, 0, 0, 0) 65%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 22%);
+}
+
+.hero-inner {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-top: 8rem;
+    padding-bottom: 5.5rem;
+}
+
+.hero-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 500;
+    font-size: clamp(2.6rem, 5.6vw, 5.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    text-transform: none;
+    color: #fff;
+    max-width: 8.6em;
+    margin: 0;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+}
+
+.hero-video {
+    flex: 0 0 auto;
+    width: clamp(7.5rem, 13vw, 12rem);
+    aspect-ratio: 3 / 4;
+    border: 3px solid #fff;
+    background-color: #000;
+    overflow: hidden;
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.35);
+}
+
+.hero .hero-video video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    position: static;
+    top: auto;
+}
+
+@media (max-width: 600px) {
+    .hero-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        padding-bottom: 6rem;
+    }
+
+    .hero-video {
+        align-self: flex-end;
+        order: -1;
+        width: 6.5rem;
+    }
+}
 
 /* Compensar el menú fijo al saltar a una sección */
 #quienes-somos,
@@ -1156,5 +1388,259 @@
 
     .ubicacion-map {
         height: 280px;
+    }
+}
+
+/* ---------- Portada: resumen de alquiler de salas y eventos ---------- */
+
+#alquiler,
+#eventos {
+    scroll-margin-top: 6rem;
+}
+
+.home-salas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 4rem;
+    align-items: center;
+}
+
+.home-salas .escuela-title {
+    margin-bottom: 0;
+}
+
+.home-salas .salas-hero-lead {
+    margin: 1.75rem 0;
+}
+
+.home-salas-datos {
+    list-style: none;
+    margin: 0 0 2.25rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+}
+
+.home-salas-datos li {
+    border-left: 2px solid #5015FA;
+    padding-left: 1rem;
+}
+
+.home-salas-datos strong {
+    display: block;
+    font-family: 'kaftan_serif_-_trialregular', Arial, sans-serif;
+    font-weight: normal;
+    font-size: 2rem;
+    line-height: 1.1;
+    color: #111;
+}
+
+.home-salas-datos span {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.9rem;
+    color: rgba(0, 0, 0, 0.65);
+}
+
+.home-salas-img {
+    display: block;
+    border-radius: 1.5rem;
+    overflow: hidden;
+}
+
+.home-salas-img img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.home-salas-img:hover img {
+    transform: scale(1.03);
+}
+
+.home-eventos-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+}
+
+.home-eventos-head .escuela-title {
+    margin-bottom: 0;
+}
+
+/* Sobre fondo gris, la fila al pasar el ratón va en blanco */
+.bg-gris .evento-row:hover,
+.bg-gris .evento-row:focus-within {
+    background-color: #fff;
+}
+
+@media (max-width: 991px) {
+    .home-salas {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
+
+/* ---------- Página "La escuela" (la-escuela.html) ---------- */
+
+.escuela-page-header {
+    padding-top: 8.5rem;
+    padding-bottom: 3rem;
+}
+
+.escuela-h1,
+.escuela-h2 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-transform: none;
+    color: #111;
+}
+
+.escuela-h1 {
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    margin-bottom: 1.25rem;
+}
+
+.escuela-h2 {
+    font-size: clamp(2.2rem, 4.2vw, 3.75rem);
+    margin-bottom: 2.75rem;
+}
+
+.escuela-lead {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+    line-height: 1.45;
+    color: #111;
+    max-width: 34rem;
+    margin-bottom: 3rem;
+}
+
+.escuela-foto-grande {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+}
+
+.escuela-bloque {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+}
+
+/* Qué nos mueve: texto en columnas, sin tarjetas */
+.mueve-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem 3.5rem;
+}
+
+.mueve-item h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 0.75rem;
+}
+
+.mueve-item p {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: rgba(0, 0, 0, 0.72);
+    margin: 0;
+}
+
+.mueve-item a {
+    color: #5015FA;
+}
+
+/* Dos fotos: una ancha y otra estrecha */
+.escuela-fotos {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+.escuela-fotos img {
+    display: block;
+    width: 100%;
+    height: clamp(16rem, 32vw, 30rem);
+    object-fit: cover;
+}
+
+.escuela-fotos .foto-bn {
+    filter: grayscale(1) contrast(1.05);
+}
+
+/* Equipo */
+.equipo-lista {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 13rem));
+    gap: 2.5rem 2rem;
+}
+
+.miembro-foto {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 0.9rem;
+}
+
+.miembro-iniciales {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #D4C5FF;
+    color: #111;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    font-size: 3.5rem;
+}
+
+.miembro h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #111;
+    margin: 0;
+}
+
+@media (max-width: 991px) {
+    .mueve-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .equipo-lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .escuela-page-header {
+        padding-top: 7rem;
+    }
+
+    .mueve-grid,
+    .escuela-fotos {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .escuela-foto-grande {
+        aspect-ratio: 4 / 3;
+    }
+
+    .equipo-lista {
+        gap: 2rem 1rem;
     }
 }
