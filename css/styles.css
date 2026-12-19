@@ -600,7 +600,7 @@ header video{
 }
 
 .horario{
-  border: 3px solid black;
+  border: 0;
 }
 
 /* Responsive: 4 columnas en tablets grandes */

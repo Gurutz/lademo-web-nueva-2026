@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+
 /* =========================================================
    TEMA CLARO (fijo)
    Se aplica porque todas las páginas llevan la clase
@@ -365,4 +367,120 @@ html.tema-claro .salas-datos-list span {
         background-color: var(--claro-lila);
         border-color: var(--claro-lila);
     }
+}
+
+/* ---------- Tipografía unificada (estilo de "La escuela") ----------
+   Todos los títulos y textos usan el estilo de la-escuela.html:
+   Manrope, sin mayúsculas, negro #111 y texto secundario gris.
+   Se quitan el subrayado lima (.acento) y la onda bajo el título. */
+
+html.tema-claro h1,
+html.tema-claro h2,
+html.tema-claro h3,
+html.tema-claro h4,
+html.tema-claro h5,
+html.tema-claro h6 {
+    font-family: 'Manrope', sans-serif;
+    text-transform: none !important;
+    color: var(--claro-text);
+}
+
+/* Título del hero de la portada: blanco sobre la foto */
+html.tema-claro .hero .hero-title {
+    color: #fff;
+}
+
+/* Títulos de página y de sección (= .escuela-h1 / .escuela-h2) */
+html.tema-claro h1:not(.hero-title),
+html.tema-claro .baile-text h2 {
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+}
+
+html.tema-claro .page-header h1,
+html.tema-claro .salas-hero-text h1,
+html.tema-claro .horarios-top h1,
+html.tema-claro .legal h1,
+html.tema-claro .normativa h1 {
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    margin-bottom: 1.25rem;
+}
+
+html.tema-claro .escuela-title,
+html.tema-claro #tarifas {
+    font-size: clamp(2.2rem, 4.2vw, 3.75rem);
+    margin-bottom: 2.75rem;
+}
+
+html.tema-claro .quienes h1 {
+    font-size: clamp(2.2rem, 4.2vw, 3.75rem);
+}
+
+/* Sin rotulador ni onda */
+html.tema-claro .acento {
+    color: inherit;
+    background: none;
+    padding: 0;
+}
+
+html.tema-claro .titulo-acento::after {
+    display: none;
+}
+
+/* Títulos pequeños: tarjetas y apartados (= .mueve-item h3) */
+html.tema-claro .info-card h2,
+html.tema-claro .evento-body h2,
+html.tema-claro .uso-card h2,
+html.tema-claro .titulo-tarjeta,
+html.tema-claro .legal h2,
+html.tema-claro .legal h3,
+html.tema-claro .legal h4,
+html.tema-claro .legal h5,
+html.tema-claro .normativa h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.3;
+    color: var(--claro-text);
+}
+
+/* Texto (= .mueve-item p) */
+html.tema-claro main p,
+html.tema-claro section p,
+html.tema-claro main li,
+html.tema-claro section li,
+html.tema-claro .legal p,
+html.tema-claro .legal li,
+html.tema-claro .normativa p,
+html.tema-claro .normativa li {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--claro-text-2);
+}
+
+html.tema-claro .legal p,
+html.tema-claro .legal li,
+html.tema-claro .normativa p,
+html.tema-claro .normativa li {
+    font-size: 0.98rem;
+}
+
+html.tema-claro main p a,
+html.tema-claro section p a,
+html.tema-claro .legal a {
+    font-family: inherit;
+    color: var(--claro-accent);
+}
+
+/* Entradillas (= .escuela-lead) */
+html.tema-claro .quienes-text .quienes-lead,
+html.tema-claro .salas-hero-lead,
+html.tema-claro .eventos-intro,
+html.tema-claro .contacto-intro,
+html.tema-claro .escuela-lead {
+    font-family: 'Manrope', sans-serif;
+    line-height: 1.45;
+    color: var(--claro-text);
 }

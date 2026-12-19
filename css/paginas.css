@@ -411,6 +411,11 @@
     margin: 0;
 }
 
+/* Títulos de los eventos en negrita (página Eventos y portada) */
+.evento-titulo {
+    font-weight: 700;
+}
+
 /* Quitar el estilo de "pastilla" que tenía la fecha en las cards antiguas */
 .evento-row .evento-fecha {
     display: block;
@@ -692,12 +697,12 @@ a.evento-flecha:focus-visible {
 
 /* Compensar el menú fijo al saltar a una sección */
 #quienes-somos,
-#lo-que-nos-mueve,
 #services,
 #us,
 #about,
 #contacto,
-#tarifas {
+#tarifas,
+#niveles {
     scroll-margin-top: 6rem;
 }
 
@@ -1583,7 +1588,7 @@ a.evento-flecha:focus-visible {
 /* Equipo */
 .equipo-lista {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 13rem));
+    grid-template-columns: repeat(5, minmax(0, 13rem));
     gap: 2.5rem 2rem;
 }
 
@@ -1608,6 +1613,7 @@ a.evento-flecha:focus-visible {
 }
 
 .miembro h3 {
+    text-align: center;
     font-family: 'Manrope', sans-serif;
     font-size: 1.15rem;
     font-weight: 600;
@@ -1642,5 +1648,111 @@ a.evento-flecha:focus-visible {
 
     .equipo-lista {
         gap: 2rem 1rem;
+    }
+}
+
+/* ---------- Guía de niveles (horarios-y-tarifas.html) ---------- */
+
+/* Acordeón por estilo de baile */
+.niveles-estilo {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.niveles-estilo summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.6rem 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: #111;
+    cursor: pointer;
+    list-style: none;
+}
+
+.niveles-estilo summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Flecha: abajo cerrado, arriba abierto */
+.niveles-estilo summary::after {
+    content: "";
+    width: 0.5em;
+    height: 0.5em;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-0.15em) rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.niveles-estilo[open] summary::after {
+    transform: translateY(0.15em) rotate(-135deg);
+}
+
+.niveles-estilo summary:focus-visible {
+    outline: 2px solid #5015FA;
+    outline-offset: 4px;
+}
+
+/* Tabla de niveles: nombre · tiempo · descripción */
+.niveles-tabla {
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+    margin-top: 1rem;
+}
+
+.niveles-tabla .nivel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 3.4fr);
+    gap: 1rem 2rem;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.niveles-tabla .nivel:last-child {
+    border-bottom: 0;
+}
+
+.niveles-tabla .nivel-nombre {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.4;
+    color: #5015FA;
+    margin: 0;
+}
+
+.niveles-tabla .nivel-tiempo {
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #111;
+    max-width: 16rem;
+    margin: 0;
+}
+
+.niveles-tabla .nivel-desc {
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: rgba(0, 0, 0, 0.6);
+    max-width: 38rem;
+    margin: 0;
+}
+
+@media (max-width: 767px) {
+    .niveles-tabla .nivel {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+    }
+
+    .niveles-tabla .nivel-tiempo:empty {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .niveles-estilo summary::after {
+        transition: none;
     }
 }
